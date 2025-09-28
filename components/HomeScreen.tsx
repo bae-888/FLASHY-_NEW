@@ -6,6 +6,7 @@ import { Photographer, Review } from '../types';
 // Redesigned Icons
 const MenuIcon = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>;
 const LoginIcon = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>;
+const NotificationIcon = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6"><path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" /></svg>;
 const SearchIcon = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5 text-gray-400"><path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>;
 const StarIcon = ({ filled, className = 'w-4 h-4' }: { filled: boolean, className?: string }) => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className={`${className} ${filled ? 'text-yellow-400' : 'text-gray-600'}`}>
@@ -130,11 +131,13 @@ export const HomeScreen = () => {
 
   return (
     <div className="bg-gray-900 text-white min-h-full">
-      <header className="px-4 pt-0 flex items-center justify-between">
-        <button className="p-2 hover:text-fuchsia-400" aria-label="Menu"><MenuIcon /></button>
-        {/* Fix: Replaced broken image data with a valid SVG logo and corrected the alt text. */}
+      <header className="flex items-center justify-between px-4 pt-0">
         <img src="data:image/svg+xml,%3Csvg%20viewBox%3D'0%200%20100%20100'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%3Crect%20width%3D'100'%20height%3D'100'%20rx%3D'20'%20fill%3D'%238B5CF6'%2F%3E%3Ctext%20x%3D'22'%20y%3D'78'%20font-family%3D'sans-serif'%20font-size%3D'60'%20font-weight%3D'bold'%20fill%3D'white'%3EF%3C%2Ftext%3E%3Cpolygon%20points%3D'72%2C59%2076%2C66%2072%2C73%2068%2C66'%20fill%3D'white'%20%2F%3E%3C%2Fsvg%3E" alt="Flashy Logo" className="h-8" />
-        <button className="p-2 hover:text-fuchsia-400" aria-label="Login"><LoginIcon /></button>
+        <div className="flex items-center space-x-1">
+            <button className="p-2 hover:text-fuchsia-400" aria-label="메뉴"><MenuIcon /></button>
+            <button className="p-2 hover:text-fuchsia-400" aria-label="알림"><NotificationIcon /></button>
+            <button className="p-2 hover:text-fuchsia-400" aria-label="마이페이지"><LoginIcon /></button>
+        </div>
       </header>
       
       <main className="p-4 space-y-8">
