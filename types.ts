@@ -1,5 +1,5 @@
 // Fix: Define the necessary TypeScript types for the application.
-export type View = 'home' | 'photographers' | 'photographer-detail' | 'booking' | 'chat' | 'my-page';
+export type View = 'home' | 'photographers' | 'photographer-detail' | 'booking' | 'chat' | 'my-page' | 'community' | 'image-studio';
 
 export interface PortfolioItem {
   id: number;

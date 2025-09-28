@@ -8,6 +8,8 @@ import { MyPageScreen } from './components/MyPageScreen';
 import { BottomNav } from './components/BottomNav';
 import { PhotographerDetailScreen } from './components/PhotographerDetailScreen';
 import { BookingScreen } from './components/BookingScreen';
+import { CommunityScreen } from './components/CommunityScreen';
+import ImageStudioScreen from './components/ImageStudioScreen';
 
 export const App = () => {
   const { view } = useAppContext();
@@ -20,10 +22,14 @@ export const App = () => {
         return <PhotographerDetailScreen />;
       case 'booking':
           return <BookingScreen />;
+      case 'community':
+        return <CommunityScreen />;
       case 'chat':
         return <ChatScreen />;
       case 'my-page':
         return <MyPageScreen />;
+      case 'image-studio':
+        return <ImageStudioScreen />;
       case 'home':
       default:
         return <HomeScreen />;
@@ -31,7 +37,7 @@ export const App = () => {
   };
   
   // Show bottom nav only on the main top-level screens
-  const showBottomNav = view === 'home' || view === 'chat' || view === 'my-page';
+  const showBottomNav = view === 'home' || view === 'community' || view === 'chat' || view === 'my-page' || view === 'image-studio';
 
   return (
     <div className="h-screen w-screen flex items-center justify-center bg-black font-sans">
